@@ -1,0 +1,7 @@
+.env
+akwaba.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/

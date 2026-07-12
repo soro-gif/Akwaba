@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akwaba — Recommandations</title>
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-soft: #2A3D66;
+    --orange: #F58220;
+    --orange-soft: #FDEBD9;
+    --bg: #F7F8FA;
+    --card: #FFFFFF;
+    --text: #1B2A4A;
+    --muted: #6B7690;
+    --green: #1D9E75;
+    --green-soft: #E1F5EE;
+    --red: #D8452E;
+    --red-soft: #FBEAE7;
+    --gray-soft: #EDEFF3;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--navy);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .brand h1 { font-size: 20px; letter-spacing: 0.5px; }
+  .brand h1 span { color: var(--orange); }
+  .brand .sub { font-size: 13px; color: var(--muted); }
+  a.retour { color: var(--navy-soft); font-size: 14px; text-decoration: none; }
+  a.retour:hover { text-decoration: underline; }
+
+  .intro { display: flex; gap: 14px; align-items: flex-start; margin: 20px 0; }
+  .parrot {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--gray-soft); display: flex; align-items: center;
+    justify-content: center; font-size: 26px;
+  }
+  .bubble {
+    position: relative; background: var(--orange-soft); border-radius: var(--radius);
+    padding: 14px 16px; font-size: 14px; line-height: 1.5;
+  }
+  .bubble::before {
+    content: ""; position: absolute; left: -8px; top: 18px;
+    border: 8px solid transparent; border-right-color: var(--orange-soft); border-left: 0;
+  }
+
+  .actions-top { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+  .btn {
+    background: var(--orange); color: #fff; border: none; cursor: pointer;
+    padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn.secondaire { background: var(--gray-soft); color: var(--navy-soft); }
+
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 20px;
+    box-shadow: 0 1px 3px rgba(27,42,74,0.08); margin-bottom: 16px;
+  }
+  .reco-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .badge.haute { background: var(--red-soft); color: var(--red); }
+  .badge.moyenne { background: var(--orange-soft); color: var(--orange); }
+  .chip { font-size: 11px; padding: 4px 12px; border-radius: 999px; background: var(--gray-soft); color: var(--navy-soft); }
+
+  .bloc { margin-bottom: 12px; }
+  .bloc .titre { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .bloc p { font-size: 14px; line-height: 1.55; }
+  .bloc.action-bloc {
+    background: var(--navy); color: #fff; border-radius: 10px; padding: 14px 16px;
+  }
+  .bloc.action-bloc .titre { color: var(--orange); }
+  .impact { font-size: 13px; color: var(--green); font-weight: 600; }
+
+  .reco-boutons { display: flex; gap: 10px; margin-top: 14px; }
+  .reco-boutons .btn { flex: 1; }
+
+  h2 { font-size: 16px; margin: 26px 0 14px; }
+  .traitee {
+    display: flex; align-items: flex-start; gap: 10px; padding: 12px 0;
+    border-bottom: 1px solid var(--gray-soft); font-size: 14px;
+  }
+  .traitee:last-child { border-bottom: none; }
+  .coche { color: var(--green); font-weight: 700; }
+  .coche.ignoree { color: var(--muted); }
+  .traitee .detail { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 26px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">🦜</div>
+      <div>
+        <h1>AKWA<span>BA</span></h1>
+        <div class="sub">Recommandations de la semaine</div>
+      </div>
+    </div>
+    <a class="retour" href="/">← Tableau de bord</a>
+  </header>
+
+  <div class="intro">
+    <div class="parrot">🦜</div>
+    <div class="bubble" id="intro-bulle">
+      Je transforme vos avis clients en actions concrètes. Cliquez sur
+      « Analyser mes avis » pour obtenir mes recommandations.
+    </div>
+  </div>
+
+  <div class="actions-top">
+    <button class="btn" id="btn-generer" onclick="generer()">Analyser mes avis</button>
+  </div>
+
+  <div id="liste"><div class="empty">Chargement…</div></div>
+
+  <h2>Actions traitées</h2>
+  <div class="card" id="historique"><div class="empty">Aucune action traitée pour l'instant.</div></div>
+
+  <footer>Akwaba MVP — recommandations générées à partir de vos avis classifiés.</footer>
+</div>
+
+<script>
+const LIBELLES = {
+  prix: "Prix", qualite: "Qualité", livraison: "Livraison",
+  service_client: "Service client", reputation: "Réputation", autre: "Autre"
+};
+
+async function charger() {
+  const recos = await fetch("/recommandations").then(r => r.json());
+  const proposees = recos.filter(r => r.statut === "proposee");
+  const traitees = recos.filter(r => r.statut !== "proposee");
+  afficherProposees(proposees);
+  afficherTraitees(traitees);
+}
+
+function afficherProposees(liste) {
+  const conteneur = document.getElementById("liste");
+  if (!liste.length) {
+    conteneur.innerHTML = '<div class="card"><div class="empty">' +
+      'Aucune recommandation en attente. Cliquez sur « Analyser mes avis ».</div></div>';
+    return;
+  }
+  document.getElementById("intro-bulle").textContent =
+    liste.length + " recommandation" + (liste.length > 1 ? "s" : "") +
+    " pour améliorer vos ventes cette semaine. Commencez par la priorité haute !";
+  conteneur.innerHTML = liste.map(r => `
+    <div class="card">
+      <div class="reco-head">
+        <span class="badge ${r.priorite}">Priorité ${r.priorite}</span>
+        <span class="chip">${LIBELLES[r.thematique] || r.thematique}</span>
+      </div>
+      <div class="bloc">
+        <div class="titre">Constat</div>
+        <p>${echapper(r.constat)}</p>
+      </div>
+      <div class="bloc action-bloc">
+        <div class="titre">Action recommandée</div>
+        <p>${echapper(r.action)}</p>
+      </div>
+      <div class="impact">Impact attendu : ${echapper(r.impact_estime)}</div>
+      <div class="reco-boutons">
+        <button class="btn" onclick="statuer(${r.id}, 'faite')">Marquer comme fait</button>
+        <button class="btn secondaire" onclick="statuer(${r.id}, 'ignoree')">Ignorer</button>
+      </div>
+    </div>`).join("");
+}
+
+function afficherTraitees(liste) {
+  const conteneur = document.getElementById("historique");
+  if (!liste.length) {
+    conteneur.innerHTML = '<div class="empty">Aucune action traitée pour l\'instant.</div>';
+    return;
+  }
+  conteneur.innerHTML = liste.map(r => `
+    <div class="traitee">
+      <span class="coche ${r.statut === "ignoree" ? "ignoree" : ""}">${r.statut === "faite" ? "✓" : "—"}</span>
+      <div>
+        ${echapper(r.action)}
+        <div class="detail">${LIBELLES[r.thematique] || r.thematique} ·
+          ${r.statut === "faite" ? "faite" : "ignorée"} le ${formaterDate(r.traite_le)}</div>
+      </div>
+    </div>`).join("");
+}
+
+async function generer() {
+  const bouton = document.getElementById("btn-generer");
+  bouton.disabled = true;
+  bouton.textContent = "Analyse en cours…";
+  try {
+    const resultat = await fetch("/recommandations/generer", { method: "POST" })
+      .then(r => r.json());
+    if (resultat.generees === 0 && resultat.message) {
+      document.getElementById("intro-bulle").textContent = resultat.message;
+    }
+    await charger();
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Analyser mes avis";
+  }
+}
+
+async function statuer(id, statut) {
+  await fetch(`/recommandations/${id}/statut`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ statut }),
+  });
+  await charger();
+}
+
+function formaterDate(d) {
+  if (!d) return "";
+  return new Date(d).toLocaleDateString("fr-FR");
+}
+
+function echapper(s) {
+  const div = document.createElement("div");
+  div.textContent = s || "";
+  return div.innerHTML;
+}
+
+charger();
+</script>
+</body>
+</html>
