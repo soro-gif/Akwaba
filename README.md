@@ -1,4 +1,4 @@
-# Akwaba — Analyse de sentiments pour PME 🦜
+# Akwaba — Analyse de sentiments pour PME 
 
 MVP de la plateforme : collecte des avis clients sur les réseaux sociaux,
 classification automatique (sentiment, thématiques, bad buzz), dashboard et
